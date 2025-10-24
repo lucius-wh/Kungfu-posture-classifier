@@ -1,0 +1,57 @@
+###运行脚本
+
+#抽帧：
+python scripts/extract_frames.py --video_path data/raw_videos/wingchun/wingchun01 --out_dir data/extracted_frames/wingchun/wingchun01 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/wingchun/wingchun02 --out_dir data/extracted_frames/wingchun/wingchun02 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/wingchun/wingchun03 --out_dir data/extracted_frames/wingchun/wingchun03 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/wingchun/wingchun04 --out_dir data/extracted_frames/wingchun/wingchun04 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/wingchun/wingchun05 --out_dir data/extracted_frames/wingchun/wingchun05 --num_frames 30
+
+python scripts/extract_frames.py --video_path data/raw_videos/baji/baji01 --out_dir data/extracted_frames/baji/baji01 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/baji/baji02 --out_dir data/extracted_frames/baji/baji02 --num_frames 30 
+python scripts/extract_frames.py --video_path data/raw_videos/baji/baji03 --out_dir data/extracted_frames/baji/baji03 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/baji/baji04 --out_dir data/extracted_frames/baji/baji04 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/baji/baji05 --out_dir data/extracted_frames/baji/baji05 --num_frames 30
+
+python scripts/extract_frames.py --video_path data/raw_videos/taichi/taichi01 --out_dir data/extracted_frames/taichi/taichi01 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/taichi/taichi02 --out_dir data/extracted_frames/taichi/taichi02 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/taichi/taichi03 --out_dir data/extracted_frames/taichi/taichi03 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/taichi/taichi04 --out_dir data/extracted_frames/taichi/taichi04 --num_frames 30
+python scripts/extract_frames.py --video_path data/raw_videos/taichi/taichi05 --out_dir data/extracted_frames/taichi/taichi05 --num_frames 30
+
+### 步骤3: 关键点提取
+
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/baji/baji01/ --out_npy data/features/baji_1.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/baji/baji02/ --out_npy data/features/baji_2.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/baji/baji03/ --out_npy data/features/baji_3.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/baji/baji04/ --out_npy data/features/baji_4.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/baji/baji05/ --out_npy data/features/baji_5.npy --visualize True
+
+
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/taichi/taichi01 --out_npy data/features/taichi_1.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/taichi/taichi02 --out_npy data/features/taichi_2.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/taichi/taichi03 --out_npy data/features/taichi_3.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/taichi/taichi04 --out_npy data/features/taichi_4.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/taichi/taichi05 --out_npy data/features/taichi_5.npy --visualize True
+
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/wingchun/wingchun01 --out_npy data/features/wingchun_1.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/wingchun/wingchun02 --out_npy data/features/wingchun_2.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/wingchun/wingchun03 --out_npy data/features/wingchun_3.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/wingchun/wingchun04 --out_npy data/features/wingchun_4.npy --visualize True
+python scripts/extract_keypoints.py --frames_dir data/extracted_frames/wingchun/wingchun05 --out_npy data/features/wingchun_5.npy --visualize True
+
+### 步骤4: 特征聚合
+
+# 批量模式
+python scripts/aggregate_features.py --in_dir data/features/ --out_dir data/features/aggregated/ --mode batch
+
+### 步骤5: 训练模型
+
+python scripts/train_knn.py --features_npy data/features/aggregated/features.npy --labels_csv data/features/aggregated/labels.csv --k_values 3,5,7,9 --out_model models/knn_model.pkl
+
+### 步骤6: 预测新视频
+
+python scripts/predict_video.py --video_path samples/new_video.mp4 --model_path models/knn_model.pkl --visualize True --output_dir prediction_output/
+
+### 预测视频可视化
+python3 scripts/realtime_predict.py --video_path samples/sample01.mp4 --model_path models/knn_model.pkl
